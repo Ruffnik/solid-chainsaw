@@ -5,8 +5,13 @@ const STRAIGHT = '|';
 const RISING = '\\';
 const FALLING = '/';
 const EMPTY = '.';
+const BLOCK = '-';
+
+const FIRE = [EMPTY+'§'+EMPTY, '/|\\']
 
 var LastValue;
+var Steam = "";
+var Base = "";
 // var LastCols;
 
 async function Main()
@@ -19,7 +24,9 @@ async function Main()
     while (true)
     {
         await Sleep(DelayMilliseconds);
-        DrawGauge(GetValue());
+        var value = GetValue();
+        DrawFire(value);
+        DrawGauge(value);
     }
 }
 
@@ -40,6 +47,29 @@ function DrawGauge(Value)
         }
     }
     WriteLine(STRAIGHT);
+}
+
+function DrawFire(Value)
+{
+    Base = "";
+    for (var row = 0; row < 2; row++)
+    {
+        Base += STRAIGHT;
+        for (let col = 2; col < Terminal.cols; col++)
+        {
+            if (col == Value - 1)
+            {
+                Base += FIRE[row];
+                col ++;
+                col ++;
+            }
+            else
+            {
+                Base += EMPTY;
+            }
+        }
+        Base += STRAIGHT + '\n';
+    }
 }
 
 function DrawValue(Value)
@@ -98,7 +128,15 @@ function WriteLine(text)
 
 function Write(text)
 {
-    Terminal.value += text;
+    Steam += text;
+    Terminal.value = Steam + '\n' + Base;
+    Terminal.scrollTop = Terminal.scrollHeight;
+}
+
+function WriteBase(text)
+{
+    Base = text;
+    Terminal.value = Steam + '\n' + Base;
     Terminal.scrollTop = Terminal.scrollHeight;
 }
 
@@ -111,6 +149,7 @@ function PRNG(Min, Max)
 {
     return Math.floor(Math.random() * (Max - Min + 1) ) + Min;
 }
+
 
 //#endregion
 
