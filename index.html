@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+  <title>|-/\</title>
+
+</head>
+<body>
+
+  <h1>|-/\</h1>
+  <table class="layout-table">
+  <tr>
+    <td>
+      <button class="accordion">📖 What is this?</button>
+      <div class="panel">
+        <p>
+          Long time ago, <strike>me and my brother Kyle were hitchhiking</strike> we were talking about transmission protocols. The kind that puts complex data into a pipe and gets complex data out of the other end. The simplest complex piece of data are a few numbers so a gauge came to be, exhibiting a random walk.
+        </p>
+        <p>
+          Everything went well and the gauge came out of the other end as expected. But numbers are boring and humans are visual beings et viola, a nerdy meditative experience came to be. Drawing like it's the 80s!
+        </p>
+        <p>
+          ... speaking of which, the terminal size of 80x24 is a tribute to <a href="https://en.wikipedia.org/wiki/Characters_per_line#History" target="_blank">history</a>. Enjoy!
+        </p>
+        <p>
+          See <a href="https://github.com/Ruffnik/solid-chainsaw" target="_blank">GitHub</a> for modern amenities.
+        </p>
+      </div>
+    </td>
+  </tr>
+    <tr>
+      <td>
+        <textarea id="Terminal" rows="24" cols="80" readonly></textarea>
+      </td>
+    </tr>
+  </table>
+
+
+  <script>
+    // Accordion-Funktionalität
+    const acc = document.querySelector('.accordion');
+    const panel = document.querySelector('.panel');
+
+    acc.addEventListener('click', function () {
+      this.classList.toggle('active');
+      panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
